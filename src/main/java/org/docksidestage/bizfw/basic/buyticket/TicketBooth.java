@@ -24,18 +24,6 @@ package org.docksidestage.bizfw.basic.buyticket;
 public class TicketBooth {
 
     // ===================================================================================
-    //                                                                          Definition
-    //                                                                          ==========
-    private static final int MAX_ONE_DAY_PASSPORT_QUANTITY = 10;
-    private static final int MAX_TWO_DAY_PASSPORT_QUANTITY = 10;
-    private static final int MAX_FOUR_DAY_PASSPORT_QUANTITY = 10;
-    private static final int MAX_NIGHT_ONLY_TWO_DAY_PASSPORT_QUANTITY = 10;
-    private static final int ONE_DAY_PRICE = 7400; // when 2019/06/15
-    private static final int TWO_DAY_PRICE = 13200;
-    private static final int FOUR_DAY_PRICE = 22400;
-    private static final int NIGHT_ONLY_TWO_DAY_PRICE = 13200;
-
-    // ===================================================================================
     //                                                                           Attribute
     //                                                                           =========
     // #1on1: $quantityという名前から、トータル的な在庫スタイルなのかな？と思ったけど... (2026/10/02)
@@ -63,16 +51,15 @@ public class TicketBooth {
     // jflute的には、keep it obvious の方がしっくりくるかも。
     // (simpleはeasyと混同されやすい宿命にあるかも!?)
     //
-    private int oneDayPassportQuantity = MAX_ONE_DAY_PASSPORT_QUANTITY;
-    private int twoDayPassportQuantity = MAX_TWO_DAY_PASSPORT_QUANTITY;
-    private int fourDayPassportQuantity = MAX_FOUR_DAY_PASSPORT_QUANTITY;
-    private int nightOnlyTwoDayPassportQuantity = MAX_NIGHT_ONLY_TWO_DAY_PASSPORT_QUANTITY;
     private Integer salesProceeds; // null allowed: until first purchase
 
     // ===================================================================================
     //                                                                         Constructor
     //                                                                         ===========
-    public TicketBooth() {
+    private static final TicketBooth INSTANCE = new TicketBooth();
+    private TicketBooth() {}
+    public static TicketBooth getInstance() {
+        return INSTANCE;
     }
 
     // ===================================================================================
@@ -94,7 +81,7 @@ public class TicketBooth {
      * @throws TicketShortMoneyException When the specified money is short for purchase.
      * @return the ticket somebody buys
      */
-    public Ticket buyOneDayPassport(Integer handedMoney) {
+    public TicketBuyResult buyOneDayPassport(Integer handedMoney) {
         // #1on1: $例外までメソッド化すると流れがわかりにくかもと思った!? (2026/10/02)
         // 確かに例外throw隠蔽しすぎると、どんな前提条件をクリアしてるのかわかりにくくなる。
         // 程度の問題もあるかも。e.g. validatePurchable() とかでまとめることは多い。
@@ -106,12 +93,13 @@ public class TicketBooth {
         // というようにallでまとめるのではなく、個別にチェックを表現するようにするとか。
         // (ただ、1こ1こはメソッド化してしまう)
         // assertと言ったら、ダメだったときは例外が投げられるというイメージ。
-        validatePurchasable(oneDayPassportQuantity, ONE_DAY_PRICE, handedMoney);
+        // validatePurchasable(oneDayPassportQuantity, ONE_DAY_PRICE, handedMoney);
         // done ishiyama デクリメントの場所、自分のやり方で統一してOK by jflute (2026/10/14)
         // #1on1: 前置きが流行った話 (2026/10/14)
-        oneDayPassportQuantity--;
-        addSalesProceeds(ONE_DAY_PRICE);
-        return new Ticket(ONE_DAY_PRICE, 1, false);
+        // oneDayPassportQuantity--;
+        // addSalesProceeds(ONE_DAY_PRICE);
+        // return new Ticket(ONE_DAY_PRICE, 1, false);
+        return buyTicket(handedMoney, TicketKeys.OneDayPassport.name);
     }
 
     // done ishiyama @returnを追加で by jflute (2026/10/14)
@@ -125,31 +113,33 @@ public class TicketBooth {
      * @return the object that contains information of the ticket you bought and charge.
      */
     public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
-        validatePurchasable(twoDayPassportQuantity, TWO_DAY_PRICE, handedMoney);
-        twoDayPassportQuantity--;
-        addSalesProceeds(TWO_DAY_PRICE);
-        return new TicketBuyResult(new Ticket(TWO_DAY_PRICE, 2, false), handedMoney - TWO_DAY_PRICE);
+        return buyTicket(handedMoney, TicketKeys.TwoDayPassport.name);
     }
 
     public TicketBuyResult buyFourDayPassport(Integer handedMoney) {
-        // TODO ishiyama せめて、お釣りの計算というびじねすろじっくは再利用したいところ by jflute (2026/10/26)
+        // TODO done ishiyama せめて、お釣りの計算というびじねすろじっくは再利用したいところ by jflute (2026/10/26)
         // (小さくてもれっきとしたビジネスロジック、計算が間違ったり、変更されたりとか時のために)
         // #1on1: 一度、最終形のつもりじゃないけどリファクタリングしてみて思考の踊り場を作ると... (2026/10/26)
         // 次の形が見えてきて、本当にやりたかった最終形が見えていくることも。
         // プロトタイピングと言えるかな!? (建築家のプロトタイピングの紹介も)
         // (指の速さのお話も。そういった思考のプロセスを成立させるために、事務的なスピードも必要)
-        // TODO ishiyama 修行++: twoとかfourとかの登場を減らしたい by jflute (2026/10/26)
-        validatePurchasable(fourDayPassportQuantity, FOUR_DAY_PRICE, handedMoney);
-        fourDayPassportQuantity--;
-        addSalesProceeds(FOUR_DAY_PRICE);
-        return new TicketBuyResult(new Ticket(FOUR_DAY_PRICE, 4, false), handedMoney - FOUR_DAY_PRICE);
+        // TODO done ishiyama 修行++: twoとかfourとかの登場を減らしたい by jflute (2026/10/26)
+        return buyTicket(handedMoney, TicketKeys.FourDayPassport.name);
     }
 
     public TicketBuyResult buyNightOnlyTwoDayPassport(Integer handedMoney) {
-        validatePurchasable(nightOnlyTwoDayPassportQuantity, NIGHT_ONLY_TWO_DAY_PRICE, handedMoney);
-        nightOnlyTwoDayPassportQuantity--;
-        addSalesProceeds(NIGHT_ONLY_TWO_DAY_PRICE);
-        return new TicketBuyResult(new Ticket(NIGHT_ONLY_TWO_DAY_PRICE, 2, true), handedMoney - NIGHT_ONLY_TWO_DAY_PRICE);
+        return buyTicket(handedMoney, TicketKeys.NightOnlyTwoDayPassport.name);
+    }
+
+    private TicketBuyResult buyTicket(Integer handedMoney, String ticketName) {
+        final TicketTypeMasterRepository.TicketType ticketType = TicketTypeMasterRepository.getInstance().getTicketTypeOf(ticketName);
+        if (ticketType == null) {
+            throw new IllegalStateException("Ticket type not found: " + ticketName);
+        }
+        validatePurchasable(TicketQuantityRepository.getInstance().getTicketQuantityOf(ticketName), ticketType.getPrice(), handedMoney);
+        TicketQuantityRepository.getInstance().decrease(ticketName);
+        addSalesProceeds(ticketType.getPrice());
+        return new TicketBuyResult(new Ticket(ticketName), handedMoney - ticketType.getPrice());
     }
 
     /**
@@ -227,11 +217,11 @@ public class TicketBooth {
     // そこは気にしないといけないところ。
     // IntelliJを使おうがなんにせよ、呼び出し側一箇所一箇所を見て辻褄が合うか確認は必要。
     public int getOneDayPassportQuantity() {
-        return oneDayPassportQuantity;
+        return TicketQuantityRepository.getInstance().getTicketQuantityOf(TicketKeys.OneDayPassport.name);
     }
 
     public int getTwoDayPassportQuantity() {
-        return twoDayPassportQuantity;
+        return TicketQuantityRepository.getInstance().getTicketQuantityOf(TicketKeys.TwoDayPassport.name);
     }
 
     public Integer getSalesProceeds() {

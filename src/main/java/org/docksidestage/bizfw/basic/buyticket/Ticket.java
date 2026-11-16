@@ -29,40 +29,48 @@ public class Ticket {
     // #1on1: タグコメントについて。なぜ右？なぜ3行？のお話 (2026/10/14)
     // #1on1: タグコメントから、インスタンス変数のカテゴリ化について (2026/10/14)
     // 空行空けるだけでも違う。一番手軽なカテゴリ化。
-    private final int displayPrice; // written on ticket, park guest can watch this
-    private final int initialUses;
-    private final boolean isOnlyNight;
-
+    private final String ticketName;
     private int remainingUses;
 
     // ===================================================================================
     //                                                                         Constructor
     //                                                                         ===========
-    public Ticket(int displayPrice, int initialUses, boolean isOnlyNight) {
-        this.displayPrice = displayPrice;
-        // TODO ishiyama あんまり現場でやらない書き方なので、やらない方が無難かも!? by jflute (2026/10/26)
+    public Ticket(String ticketName) {
+        // this.displayPrice = displayPrice;
+        // TODO done ishiyama あんまり現場でやらない書き方なので、やらない方が無難かも!? by jflute (2026/10/26)
         // 文法的には正しいけど、残念ながらほぼ見かけないというところがあって...
         // レアなのかレアじゃないのかは人によるが...
         // (会社のプログラミングとOSSの自分のプログラミングの違いも)
-        this.remainingUses = this.initialUses = initialUses;
-        // TODO ishiyama 英語の文法的な正しさは置いておいて、nightOnly/onlyNightの業務用語は統一した方が良い by jflute (2026/10/26)
+        // this.remainingUses = initialUses;
+        // this.initialUses = initialUses;
+        // TODO done ishiyama 英語の文法的な正しさは置いておいて、nightOnly/onlyNightの業務用語は統一した方が良い by jflute (2026/10/26)
         // (英語の表現的に自然だからってことで変えるのはOKだけど、特になければ合わせた方が良い)
-        this.isOnlyNight = isOnlyNight;
+        // this.isOnlyNight = isNightOnly;
+        this.ticketName = ticketName;
+        this.remainingUses = getTicketType().getInitialUses();
     }
 
     // ===================================================================================
     //                                                                             In Park
     //                                                                             =======
     public void doInPark() {
-        if (isAvailable()) {
-            throw new IllegalStateException("This ticket has no remaining uses : displayedPrice=" + displayPrice);
+        if (isUnavailable()) {
+            throw new IllegalStateException("This ticket has no remaining uses : displayedPrice=" + getDisplayPrice());
         }
         assertNightOnly();
         remainingUses--;
     }
 
+    // TODO done ishiyama もうAccessor感じゃなくロジック感あるので、定義位置もAccessorの外へ by jflute (2026/10/26)
+    // #1on1: $alreadyIn → invalid → (nightOnlyで変) → available (逆になった) (2026/10/26)
+    // 実装は合ってたので、名前が逆転しちゃっていただけ。
+    // TODO done ishiyama 意味を正しましょう by jflute (2026/10/26)
+    public boolean isUnavailable() {
+        return remainingUses <= 0;
+    }
+
     private void assertNightOnly() {
-        if (!isOnlyNight) {
+        if (!isNightOnly()) {
             return;
         }
         LocalDateTime nowDate = LocalDateTime.now();
@@ -72,22 +80,29 @@ public class Ticket {
     }
 
     // ===================================================================================
+    //                                                                        Ticket Types
+    //                                                                        ============
+
+    public boolean isTwoDayPassport() {
+        return ticketName.equals(TicketKeys.TwoDayPassport.name);
+    }
+
+    // ===================================================================================
     //                                                                            Accessor
     //                                                                            ========
     public int getDisplayPrice() {
-        return displayPrice;
+        return getTicketType().getPrice();
     }
 
     public int getInitialUses() {
-        return initialUses;
+        return getTicketType().getInitialUses();
     }
 
-    // TODO ishiyama もうAccessor感じゃなくロジック感あるので、定義位置もAccessorの外へ by jflute (2026/10/26)
-    // #1on1: $alreadyIn → invalid → (nightOnlyで変) → available (逆になった) (2026/10/26)
-    // 実装は合ってたので、名前が逆転しちゃっていただけ。
-    // TODO ishiyama 意味を正しましょう by jflute (2026/10/26)
-    public boolean isAvailable() {
-        return remainingUses <= 0;
+    public boolean isNightOnly() {
+        return getTicketType().isNightOnly();
     }
 
+    private TicketTypeMasterRepository.TicketType getTicketType() {
+        return TicketTypeMasterRepository.getInstance().getTicketTypeOf(ticketName);
+    }
 }

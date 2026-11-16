@@ -42,7 +42,7 @@ public class Step05ClassTest extends PlainTestCase {
      * (メソッド終了時の変数 sea の中身は？)
      */
     public void test_class_howToUse_basic() {
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         booth.buyOneDayPassport(7400);
         int sea = booth.getOneDayPassportQuantity();
         log(sea); // your answer? => 9 (o)
@@ -50,7 +50,7 @@ public class Step05ClassTest extends PlainTestCase {
 
     /** Same as the previous method question. (前のメソッドの質問と同じ) */
     public void test_class_howToUse_overpay() {
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         booth.buyOneDayPassport(10000);
         Integer sea = booth.getSalesProceeds();
         log(sea); // your answer? => 10000 (o) -> 7400 (test_class_letsFix_salesProceedsIncrease)
@@ -58,7 +58,7 @@ public class Step05ClassTest extends PlainTestCase {
 
     /** Same as the previous method question. (前のメソッドの質問と同じ) */
     public void test_class_howToUse_nosales() {
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         Integer sea = booth.getSalesProceeds();
         log(sea); // your answer? => null (o)
     }
@@ -71,7 +71,7 @@ public class Step05ClassTest extends PlainTestCase {
     }
 
     private Integer doTest_class_ticket_wrongQuantity() {
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         int handedMoney = 7399;
         try {
             booth.buyOneDayPassport(handedMoney);
@@ -100,7 +100,7 @@ public class Step05ClassTest extends PlainTestCase {
      * (受け取ったお金の分だけ売上が増えていく問題をクラスを修正して解決しましょう (以前のエクササイズのanswerの修正を忘れずに))
      */
     public void test_class_letsFix_salesProceedsIncrease() {
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         booth.buyOneDayPassport(10000);
         Integer sea = booth.getSalesProceeds();
         log(sea); // should be same as one-day price, visual check here
@@ -120,7 +120,7 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_letsFix_makeMethod_twoday() {
         // uncomment after making the method
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         int money = 14000;
         int change = booth.buyTwoDayPassport(money).getChange();
         Integer sea = booth.getSalesProceeds() + change;
@@ -140,7 +140,7 @@ public class Step05ClassTest extends PlainTestCase {
      * (OneDayとTwoDayで冗長なロジックがあったら、クラス内のprivateメソッドなどで再利用しましょう (修正前と修正後の実行結果を確認))
      */
     public void test_class_letsFix_refactor_recycle() {
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         booth.buyOneDayPassport(10000);
         log(booth.getOneDayPassportQuantity(), booth.getSalesProceeds()); // should be same as before-fix
         // before : 9,7400
@@ -159,12 +159,12 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_return_ticket() {
         // uncomment out after modifying the method
-        TicketBooth booth = new TicketBooth();
-        Ticket oneDayPassport = booth.buyOneDayPassport(10000);
+        TicketBooth booth = TicketBooth.getInstance();
+        Ticket oneDayPassport = booth.buyOneDayPassport(10000).getTicket();
         log(oneDayPassport.getDisplayPrice()); // should be same as one-day price
-        log(oneDayPassport.isAvailable()); // should be false
+        log(oneDayPassport.isUnavailable()); // should be false
         oneDayPassport.doInPark();
-        log(oneDayPassport.isAvailable()); // should be true
+        log(oneDayPassport.isUnavailable()); // should be true
     }
 
     /**
@@ -173,7 +173,7 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_return_whole() {
         // uncomment after modifying the method
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         int handedMoney = 20000;
         TicketBuyResult buyResult = booth.buyTwoDayPassport(handedMoney);
         Ticket twoDayPassport = buyResult.getTicket();
@@ -187,15 +187,15 @@ public class Step05ClassTest extends PlainTestCase {
      * (TwoDayPassportなのに一回しか利用できません。複数日数に対応できるようにTicketを修正しましょう)
      */
     public void test_class_moreFix_usePluralDays() {
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         int handedMoney = 20000;
         TicketBuyResult buyResult = booth.buyTwoDayPassport(handedMoney);
         Ticket twoDayPassport = buyResult.getTicket();
-        log(twoDayPassport.isAvailable());
+        log(twoDayPassport.isUnavailable());
         twoDayPassport.doInPark();
-        log(twoDayPassport.isAvailable());
+        log(twoDayPassport.isUnavailable());
         twoDayPassport.doInPark();
-        log(twoDayPassport.isAvailable());
+        log(twoDayPassport.isUnavailable());
     }
 
     /**
@@ -204,8 +204,8 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_whetherTicketType() {
         // uncomment when you implement this exercise
-        TicketBooth booth = new TicketBooth();
-        Ticket oneDayPassport = booth.buyOneDayPassport(10000);
+        TicketBooth booth = TicketBooth.getInstance();
+        Ticket oneDayPassport = booth.buyOneDayPassport(10000).getTicket();
         showTicketIfNeeds(oneDayPassport);
         TicketBuyResult buyResult = booth.buyTwoDayPassport(14000);
         Ticket twoDayPassport = buyResult.getTicket();
@@ -219,9 +219,9 @@ public class Step05ClassTest extends PlainTestCase {
         // nightOnlyが出てきた時に「あれ？さっきのシンプルなロジック大丈夫か？」って思えるかどうか？
         // 「あっそういうことか」の思い出を一度持っておくことが大事。
         // 手練になると、nightOnlyTwoDayが出てきた瞬間に危ないって思う。
-        // TODO ishiyama せっかくなので、nightOnlyは含めない判定にしましょう by jflute (2026/10/26)
+        // TODO done ishiyama せっかくなので、nightOnlyは含めない判定にしましょう by jflute (2026/10/26)
         // 今後あらゆる種類のチケットが出てきても「(純粋な)TwoDayPassport」だけがtrueになるように。
-        if (ticket.getInitialUses() == 2) { // write determination for two-day passport
+        if (ticket.isTwoDayPassport()) { // write determination for two-day passport
             log("two-day passport");
         } else {
             log("other");
@@ -237,7 +237,7 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_wonder_four() {
         // your confirmation code here
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         Ticket fourDayPassport = booth.buyFourDayPassport(30000).getTicket();
         log(fourDayPassport.getInitialUses());
     }
@@ -248,7 +248,7 @@ public class Step05ClassTest extends PlainTestCase {
      */
     public void test_class_moreFix_wonder_night() {
         // your confirmation code here
-        TicketBooth booth = new TicketBooth();
+        TicketBooth booth = TicketBooth.getInstance();
         Ticket nightOnlyPassport = booth.buyNightOnlyTwoDayPassport(30000).getTicket();
         // TODO ishiyama 修行++: UnitTestがテスト実行時間に依存しているのをどうにかしたい by jflute (2026/10/26)
         try {
