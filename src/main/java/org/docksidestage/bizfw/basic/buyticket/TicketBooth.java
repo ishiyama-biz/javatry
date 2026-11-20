@@ -57,7 +57,10 @@ public class TicketBooth {
     //                                                                         Constructor
     //                                                                         ===========
     private static final TicketBooth INSTANCE = new TicketBooth();
-    private TicketBooth() {}
+
+    private TicketBooth() {
+    }
+
     public static TicketBooth getInstance() {
         return INSTANCE;
     }
@@ -117,13 +120,13 @@ public class TicketBooth {
     }
 
     public TicketBuyResult buyFourDayPassport(Integer handedMoney) {
-        // TODO done ishiyama せめて、お釣りの計算というびじねすろじっくは再利用したいところ by jflute (2026/10/26)
+        // done ishiyama せめて、お釣りの計算というびじねすろじっくは再利用したいところ by jflute (2026/10/26)
         // (小さくてもれっきとしたビジネスロジック、計算が間違ったり、変更されたりとか時のために)
         // #1on1: 一度、最終形のつもりじゃないけどリファクタリングしてみて思考の踊り場を作ると... (2026/10/26)
         // 次の形が見えてきて、本当にやりたかった最終形が見えていくることも。
         // プロトタイピングと言えるかな!? (建築家のプロトタイピングの紹介も)
         // (指の速さのお話も。そういった思考のプロセスを成立させるために、事務的なスピードも必要)
-        // TODO done ishiyama 修行++: twoとかfourとかの登場を減らしたい by jflute (2026/10/26)
+        // done ishiyama 修行++: twoとかfourとかの登場を減らしたい by jflute (2026/10/26)
         return buyTicket(handedMoney, TicketKeys.FourDayPassport.name);
     }
 
@@ -131,6 +134,13 @@ public class TicketBooth {
         return buyTicket(handedMoney, TicketKeys.NightOnlyTwoDayPassport.name);
     }
 
+    // TODO ishiyama publicのbuy, privateのbuyを区別する小テクニック by jflute (2026/11/20)
+    // 些細なことだけど、一覧で紛れやすい、会話上「buyメソッド」って言った時「どっち？」ってなりやすい。
+    // e.g. doBuyTicket(), internalBuyTicket(), ...
+    // jfluteとしてはdoBuy形式をよく使う。
+    // $内部でpurchaseを使うと表記揺れの心配
+    // その心配はあるので、あくまで業務でそういう風に読んでいるのであれば。
+    // そういう前提があればの話。
     private TicketBuyResult buyTicket(Integer handedMoney, String ticketName) {
         final TicketTypeMasterRepository.TicketType ticketType = TicketTypeMasterRepository.getInstance().getTicketTypeOf(ticketName);
         if (ticketType == null) {

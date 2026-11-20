@@ -29,6 +29,10 @@ public class Ticket {
     // #1on1: タグコメントについて。なぜ右？なぜ3行？のお話 (2026/10/14)
     // #1on1: タグコメントから、インスタンス変数のカテゴリ化について (2026/10/14)
     // 空行空けるだけでも違う。一番手軽なカテゴリ化。
+    // #1on1: チケットの識別子の扱いを、Stringではなく、何かしらの間違いの識別子に (2026/11/20)
+    // $DBで持つことを想定したときに、そのへんどう扱うのが良いのかわからなかった。
+    // 仮にDBでticketNameをvarcharでもったとしても、プログラム上の引き渡し識別子の型はStringでなくても良い。
+    // そのStringのticketNameの代わりになるような識別子の型があると良いかな？
     private final String ticketName;
     private int remainingUses;
 
@@ -37,13 +41,13 @@ public class Ticket {
     //                                                                         ===========
     public Ticket(String ticketName) {
         // this.displayPrice = displayPrice;
-        // TODO done ishiyama あんまり現場でやらない書き方なので、やらない方が無難かも!? by jflute (2026/10/26)
+        // done ishiyama あんまり現場でやらない書き方なので、やらない方が無難かも!? by jflute (2026/10/26)
         // 文法的には正しいけど、残念ながらほぼ見かけないというところがあって...
         // レアなのかレアじゃないのかは人によるが...
         // (会社のプログラミングとOSSの自分のプログラミングの違いも)
         // this.remainingUses = initialUses;
         // this.initialUses = initialUses;
-        // TODO done ishiyama 英語の文法的な正しさは置いておいて、nightOnly/onlyNightの業務用語は統一した方が良い by jflute (2026/10/26)
+        // done ishiyama 英語の文法的な正しさは置いておいて、nightOnly/onlyNightの業務用語は統一した方が良い by jflute (2026/10/26)
         // (英語の表現的に自然だからってことで変えるのはOKだけど、特になければ合わせた方が良い)
         // this.isOnlyNight = isNightOnly;
         this.ticketName = ticketName;
@@ -61,10 +65,10 @@ public class Ticket {
         remainingUses--;
     }
 
-    // TODO done ishiyama もうAccessor感じゃなくロジック感あるので、定義位置もAccessorの外へ by jflute (2026/10/26)
+    // done ishiyama もうAccessor感じゃなくロジック感あるので、定義位置もAccessorの外へ by jflute (2026/10/26)
     // #1on1: $alreadyIn → invalid → (nightOnlyで変) → available (逆になった) (2026/10/26)
     // 実装は合ってたので、名前が逆転しちゃっていただけ。
-    // TODO done ishiyama 意味を正しましょう by jflute (2026/10/26)
+    // done ishiyama 意味を正しましょう by jflute (2026/10/26)
     public boolean isUnavailable() {
         return remainingUses <= 0;
     }
@@ -82,7 +86,16 @@ public class Ticket {
     // ===================================================================================
     //                                                                        Ticket Types
     //                                                                        ============
-
+    // #1on1: 判定facadeメソッドGood (2026/11/20)
+    // 厳密には、なくても実現できなくないものだけど、TwoDayの判定がよく使われるということで、
+    // 簡易に判定できるようにするために用意するのはアリ。
+    // $一箇所だけでもメソッド化するつもりだった、判定のロジックはTicketにあった方が管理しやすい。
+    // $リファクタリングなどあったときでも追従できる。
+    // 現時点の実装だとそのとおりで、TwoDayPassport.name ってやるお作法を隠蔽するという意味でGood。
+    // TODO jflute ここ後で (2026/11/20)
+    // #1on1: 戻ってきた。今の実装(String識別子)だったら隠蔽したい。 (2026/11/20)
+    // 一方で、enum識別子で扱っているなら、無理に隠蔽することはない。
+    // (isメソッドの存在意義が薄くなる)
     public boolean isTwoDayPassport() {
         return ticketName.equals(TicketKeys.TwoDayPassport.name);
     }

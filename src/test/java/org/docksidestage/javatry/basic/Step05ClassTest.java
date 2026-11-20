@@ -219,7 +219,7 @@ public class Step05ClassTest extends PlainTestCase {
         // nightOnlyが出てきた時に「あれ？さっきのシンプルなロジック大丈夫か？」って思えるかどうか？
         // 「あっそういうことか」の思い出を一度持っておくことが大事。
         // 手練になると、nightOnlyTwoDayが出てきた瞬間に危ないって思う。
-        // TODO done ishiyama せっかくなので、nightOnlyは含めない判定にしましょう by jflute (2026/10/26)
+        // done ishiyama せっかくなので、nightOnlyは含めない判定にしましょう by jflute (2026/10/26)
         // 今後あらゆる種類のチケットが出てきても「(純粋な)TwoDayPassport」だけがtrueになるように。
         if (ticket.isTwoDayPassport()) { // write determination for two-day passport
             log("two-day passport");

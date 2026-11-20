@@ -3,10 +3,13 @@ package org.docksidestage.bizfw.basic.buyticket;
 import java.util.*;
 import java.util.function.BiConsumer;
 
+// #1on1: 伝統的なシングルトンパターン！ (2026/11/20)
+// javatryではフレームワークないので、これしかない！
 /**
  * @author kazuki.ishiyama
  */
 public class TicketTypeMasterRepository {
+    // TODO ishiyama 定義位置整理、せめてコンストラクターはオーソドックスな場所に by jflute (2026/11/20)
     private final Map<String, TicketType> ticketTypes;
 
     public TicketType getTicketTypeOf(String ticketName) {
@@ -26,6 +29,9 @@ public class TicketTypeMasterRepository {
     public static TicketTypeMasterRepository getInstance() {
         return INSTANCE;
     }
+    // #1on1: Mapを公開していないので今の実装でOK。もし公開する時の話で... (2026/11/20)
+    // return Collections.unmodifiableMap(variableMap);
+    // の紹介。
 
     public static class TicketType {
         private final int maxQuantity;
