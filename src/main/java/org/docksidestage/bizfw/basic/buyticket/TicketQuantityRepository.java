@@ -1,8 +1,15 @@
 package org.docksidestage.bizfw.basic.buyticket;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
+// TODO ishiyama そろそろpackage分けした方がいいかも by jflute (2026/12/04)
+// buyticket
+//  |-repository
+//  |
+//  |-(その他)
 /**
  * @author kazuki.ishiyama
  */
@@ -10,7 +17,7 @@ public class TicketQuantityRepository {
     private final Map<TicketKeys, Integer> ticketQuantities;
 
     public void decrease(TicketKeys ticketKey) {
-        // TODO done ishiyama でたらめなnameを入れられたときにわかりやすい例外を投げておいたほうが良い by jflute (2026/11/20)
+        // done ishiyama でたらめなnameを入れられたときにわかりやすい例外を投げておいたほうが良い by jflute (2026/11/20)
         // 一応、コンストラクターでチケット種別分用意しているので間違えなければありえないけど...
         // クラスが分かれているし汎用的に使われる可能性もあるので、そういったところ気を使っていきたい
         // 引数チェック、どこまでしっかりやるか話。DBFluteの引数assertの例。

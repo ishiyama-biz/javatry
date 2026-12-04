@@ -61,6 +61,18 @@ public class Ticket {
     // ===================================================================================
     //                                                                             In Park
     //                                                                             =======
+    // TODO ishiyama throwする例外の抽象度がバラバラ by jflute (2026/12/04)
+    // 個別の例外を作るかどうか？
+    // o 個別catchする可能性があるかどうか？
+    // o catch可能性がないにしても、重要な例外だから主張しておきたいか？
+    //   (例外クラス名がタイトルになる)
+    // DBFluteの例外のお話。
+    // $RuntimeExceptionがthrowされてきたら、このフレームワーク大丈夫かな？って思ったり
+    // Good。
+    // 一般的なところ!?jflute的なところで、せめてものRuntimeExceptionは投げず、
+    // まあボカすにしても IllegalStateException がマシかなと。
+    // jfluteだと、ボカすときでも、
+    // IllegalArgumentException と IllegalStateException を使い分けている。
     /**
      * パークへの入場処理
      * @throws IllegalStateException チケットの残使用回数が足りない場合
@@ -120,6 +132,11 @@ public class Ticket {
     // ===================================================================================
     //                                                                            Accessor
     //                                                                            ========
+    // TODO ishiyama getterのjavadocジレンマ、概要なくてもOKです by jflute (2026/12/04)
+    // jfluteだったら、概要が不要なので、@returnのみのjavadocにしちゃう。
+    // 戻り値の対象さえ説明すれば十分なメソッドということで。(getter/setterだけ特殊)
+    // javadocの概要は常に埋めないといけないわけじゃない。
+    // jflute的には、@param, @returnの方が優先度が高い。
     /**
      * チケットの購入金額を取得
      * @return チケットの購入金額

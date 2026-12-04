@@ -134,7 +134,7 @@ public class TicketBooth {
         return doBuyTicket(handedMoney, TicketKeys.NightOnlyTwoDayPassport);
     }
 
-    // TODO done ishiyama publicのbuy, privateのbuyを区別する小テクニック by jflute (2026/11/20)
+    // done ishiyama publicのbuy, privateのbuyを区別する小テクニック by jflute (2026/11/20)
     // 些細なことだけど、一覧で紛れやすい、会話上「buyメソッド」って言った時「どっち？」ってなりやすい。
     // e.g. doBuyTicket(), internalBuyTicket(), ...
     // jfluteとしてはdoBuy形式をよく使う。

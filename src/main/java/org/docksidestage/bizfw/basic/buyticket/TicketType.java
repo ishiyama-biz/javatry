@@ -1,5 +1,8 @@
 package org.docksidestage.bizfw.basic.buyticket;
 
+// TODO ishiyama インデントがへん by jflute (2026/12/04)
+// TODO ishiyama というか誰も使ってなかった by jflute (2026/12/04)
+// $単なる消し忘れ
 /**
  * @author kazuki.ishiyama
  */

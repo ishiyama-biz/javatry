@@ -1,6 +1,6 @@
 package org.docksidestage.bizfw.basic.buyticket;
 
-// TODO done ishiyama javadocお願いします by jflute (2026/11/20)
+// done ishiyama javadocお願いします by jflute (2026/11/20)
 /**
  * @author kazuki.ishiyama
  */
@@ -32,6 +32,25 @@ class TradTicketKeys {
 // 
 // $DBで区分値要素が増えた時、こっちも手動で直すのか？
 // DBFluteの話、自動生成しちゃう。CDef.MemberStatusの扱いの話。
+
+// #1on1: 複数形の使いどころのお話 (2026/12/04) 
+// enumは確かに複数のものを束ねた概念である、一方で、
+// 単数のインスタンスを表現するクラスでもある。両方ある。
+//
+// 定数定義部分はTicketKeysで、
+// 普通の単体のクラス表現部分はTicketKeyみたいな感じで、
+// 複合の概念でもあると言えそう。
+// 
+// $Listのときはこんな感じ:
+/*
+List<TicketKeys> ticketKeys = new ArrayList<>();
+for (TicketKeys ticketKey : ticketKeys) {
+}
+ */
+// DBのテーブル名のお話も通じるところあるかも。
+// jfluteの観測範囲では、enumで複数形をつけてる現場をほぼ見たことない。
+// 思考トレーニングできたというところでOK。
+//
 public enum TicketKeys {
     OneDayPassport,
     TwoDayPassport,
