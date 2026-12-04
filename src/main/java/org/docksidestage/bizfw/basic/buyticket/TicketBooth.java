@@ -102,7 +102,7 @@ public class TicketBooth {
         // oneDayPassportQuantity--;
         // addSalesProceeds(ONE_DAY_PRICE);
         // return new Ticket(ONE_DAY_PRICE, 1, false);
-        return buyTicket(handedMoney, TicketKeys.OneDayPassport.name);
+        return doBuyTicket(handedMoney, TicketKeys.OneDayPassport);
     }
 
     // done ishiyama @returnを追加で by jflute (2026/10/14)
@@ -116,7 +116,7 @@ public class TicketBooth {
      * @return the object that contains information of the ticket you bought and charge.
      */
     public TicketBuyResult buyTwoDayPassport(Integer handedMoney) {
-        return buyTicket(handedMoney, TicketKeys.TwoDayPassport.name);
+        return doBuyTicket(handedMoney, TicketKeys.TwoDayPassport);
     }
 
     public TicketBuyResult buyFourDayPassport(Integer handedMoney) {
@@ -127,29 +127,29 @@ public class TicketBooth {
         // プロトタイピングと言えるかな!? (建築家のプロトタイピングの紹介も)
         // (指の速さのお話も。そういった思考のプロセスを成立させるために、事務的なスピードも必要)
         // done ishiyama 修行++: twoとかfourとかの登場を減らしたい by jflute (2026/10/26)
-        return buyTicket(handedMoney, TicketKeys.FourDayPassport.name);
+        return doBuyTicket(handedMoney, TicketKeys.FourDayPassport);
     }
 
     public TicketBuyResult buyNightOnlyTwoDayPassport(Integer handedMoney) {
-        return buyTicket(handedMoney, TicketKeys.NightOnlyTwoDayPassport.name);
+        return doBuyTicket(handedMoney, TicketKeys.NightOnlyTwoDayPassport);
     }
 
-    // TODO ishiyama publicのbuy, privateのbuyを区別する小テクニック by jflute (2026/11/20)
+    // TODO done ishiyama publicのbuy, privateのbuyを区別する小テクニック by jflute (2026/11/20)
     // 些細なことだけど、一覧で紛れやすい、会話上「buyメソッド」って言った時「どっち？」ってなりやすい。
     // e.g. doBuyTicket(), internalBuyTicket(), ...
     // jfluteとしてはdoBuy形式をよく使う。
     // $内部でpurchaseを使うと表記揺れの心配
     // その心配はあるので、あくまで業務でそういう風に読んでいるのであれば。
     // そういう前提があればの話。
-    private TicketBuyResult buyTicket(Integer handedMoney, String ticketName) {
-        final TicketTypeMasterRepository.TicketType ticketType = TicketTypeMasterRepository.getInstance().getTicketTypeOf(ticketName);
+    private TicketBuyResult doBuyTicket(Integer handedMoney, TicketKeys ticketKey) {
+        final TicketTypeMasterRepository.TicketType ticketType = TicketTypeMasterRepository.getInstance().getTicketTypeOf(ticketKey);
         if (ticketType == null) {
-            throw new IllegalStateException("Ticket type not found: " + ticketName);
+            throw new IllegalStateException("Ticket type not found: " + ticketKey);
         }
-        validatePurchasable(TicketQuantityRepository.getInstance().getTicketQuantityOf(ticketName), ticketType.getPrice(), handedMoney);
-        TicketQuantityRepository.getInstance().decrease(ticketName);
+        validatePurchasable(TicketQuantityRepository.getInstance().getTicketQuantityOf(ticketKey), ticketType.getPrice(), handedMoney);
+        TicketQuantityRepository.getInstance().decrease(ticketKey);
         addSalesProceeds(ticketType.getPrice());
-        return new TicketBuyResult(new Ticket(ticketName), handedMoney - ticketType.getPrice());
+        return new TicketBuyResult(new Ticket(ticketKey), handedMoney - ticketType.getPrice());
     }
 
     /**
@@ -227,11 +227,11 @@ public class TicketBooth {
     // そこは気にしないといけないところ。
     // IntelliJを使おうがなんにせよ、呼び出し側一箇所一箇所を見て辻褄が合うか確認は必要。
     public int getOneDayPassportQuantity() {
-        return TicketQuantityRepository.getInstance().getTicketQuantityOf(TicketKeys.OneDayPassport.name);
+        return TicketQuantityRepository.getInstance().getTicketQuantityOf(TicketKeys.OneDayPassport);
     }
 
     public int getTwoDayPassportQuantity() {
-        return TicketQuantityRepository.getInstance().getTicketQuantityOf(TicketKeys.TwoDayPassport.name);
+        return TicketQuantityRepository.getInstance().getTicketQuantityOf(TicketKeys.TwoDayPassport);
     }
 
     public Integer getSalesProceeds() {

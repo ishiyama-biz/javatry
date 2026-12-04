@@ -279,7 +279,7 @@ public class Step05ClassTest extends PlainTestCase {
     // デザインパターンを見たけど随分忘れている（https://qiita.com/ichi-naka/items/ee09c9341f85c18f748a）
     // #1on1: うむ、OKです。既存のコードでデグレがないように注意。 (2026/10/26)
     public void test_class_moreFix_yourRefactoring() {
-        // your confirmation code here
+        // done
     }
 
     /**

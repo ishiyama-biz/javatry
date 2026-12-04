@@ -7,18 +7,19 @@ import java.util.Map;
  * @author kazuki.ishiyama
  */
 public class TicketQuantityRepository {
-    private final Map<String, Integer> ticketQuantities;
+    private final Map<TicketKeys, Integer> ticketQuantities;
 
-    public void decrease(String ticketName) {
-        // TODO ishiyama でたらめなnameを入れられたときにわかりやすい例外を投げておいたほうが良い by jflute (2026/11/20)
+    public void decrease(TicketKeys ticketKey) {
+        // TODO done ishiyama でたらめなnameを入れられたときにわかりやすい例外を投げておいたほうが良い by jflute (2026/11/20)
         // 一応、コンストラクターでチケット種別分用意しているので間違えなければありえないけど...
         // クラスが分かれているし汎用的に使われる可能性もあるので、そういったところ気を使っていきたい
         // 引数チェック、どこまでしっかりやるか話。DBFluteの引数assertの例。
-        ticketQuantities.put(ticketName, ticketQuantities.get(ticketName) - 1);
+        // ishiyama enum により出鱈目な値を入れらないようになりました。
+        ticketQuantities.put(ticketKey, ticketQuantities.get(ticketKey) - 1);
     }
 
-    public Integer getTicketQuantityOf(String ticketName) {
-        return ticketQuantities.get(ticketName);
+    public Integer getTicketQuantityOf(TicketKeys ticketKey) {
+        return ticketQuantities.get(ticketKey);
     }
 
     private static final TicketQuantityRepository INSTANCE = new TicketQuantityRepository();

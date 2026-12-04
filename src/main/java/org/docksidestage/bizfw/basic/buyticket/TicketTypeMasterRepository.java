@@ -9,26 +9,27 @@ import java.util.function.BiConsumer;
  * @author kazuki.ishiyama
  */
 public class TicketTypeMasterRepository {
-    // TODO ishiyama 定義位置整理、せめてコンストラクターはオーソドックスな場所に by jflute (2026/11/20)
-    private final Map<String, TicketType> ticketTypes;
-
-    public TicketType getTicketTypeOf(String ticketName) {
-        return ticketTypes.get(ticketName);
-    }
-
-    public void ticketTypeForEach(BiConsumer<String, TicketType> action) { ticketTypes.forEach(action);}
+    // TODO done ishiyama 定義位置整理、せめてコンストラクターはオーソドックスな場所に by jflute (2026/11/20)
+    private final Map<TicketKeys, TicketType> ticketTypes;
 
     private static final TicketTypeMasterRepository INSTANCE = new TicketTypeMasterRepository();
     private TicketTypeMasterRepository() {
         ticketTypes = new LinkedHashMap<>();
-        ticketTypes.put(TicketKeys.OneDayPassport.name, new TicketType( 10,7400, false, 1));
-        ticketTypes.put(TicketKeys.TwoDayPassport.name,  new TicketType(10,13200, false, 2));
-        ticketTypes.put(TicketKeys.FourDayPassport.name,  new TicketType(10,22400, false, 4));
-        ticketTypes.put(TicketKeys.NightOnlyTwoDayPassport.name,  new TicketType(10,13200, true, 2));
+        ticketTypes.put(TicketKeys.OneDayPassport, new TicketType( 10,7400, false, 1));
+        ticketTypes.put(TicketKeys.TwoDayPassport,  new TicketType(10,13200, false, 2));
+        ticketTypes.put(TicketKeys.FourDayPassport,  new TicketType(10,22400, false, 4));
+        ticketTypes.put(TicketKeys.NightOnlyTwoDayPassport,  new TicketType(10,13200, true, 2));
     }
     public static TicketTypeMasterRepository getInstance() {
         return INSTANCE;
     }
+
+    public TicketType getTicketTypeOf(TicketKeys ticketKeys) {
+        return ticketTypes.get(ticketKeys);
+    }
+
+    public void ticketTypeForEach(BiConsumer<TicketKeys, TicketType> action) { ticketTypes.forEach(action);}
+
     // #1on1: Mapを公開していないので今の実装でOK。もし公開する時の話で... (2026/11/20)
     // return Collections.unmodifiableMap(variableMap);
     // の紹介。

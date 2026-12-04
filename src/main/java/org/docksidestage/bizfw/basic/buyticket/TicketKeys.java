@@ -1,6 +1,9 @@
 package org.docksidestage.bizfw.basic.buyticket;
 
-// TODO ishiyama javadocお願いします by jflute (2026/11/20)
+// TODO done ishiyama javadocお願いします by jflute (2026/11/20)
+/**
+ * @author kazuki.ishiyama
+ */
 // #1on1: enumの仕組みって？ (2026/11/20)
 // $Javaだから、enumはクラスかな？Cとかだと内部的には数値が振られているだけだったような
 // この場合の識別子ってどれ？説明の中であった識別子は定数定義の方だけど...
@@ -30,15 +33,9 @@ class TradTicketKeys {
 // $DBで区分値要素が増えた時、こっちも手動で直すのか？
 // DBFluteの話、自動生成しちゃう。CDef.MemberStatusの扱いの話。
 public enum TicketKeys {
-    OneDayPassport("OneDayPassport"),
-    TwoDayPassport("TwoDayPassport"),
-    FourDayPassport("FourDayPassport"),
-    NightOnlyTwoDayPassport("NightOnlyTwoDayPassport"),
+    OneDayPassport,
+    TwoDayPassport,
+    FourDayPassport,
+    NightOnlyTwoDayPassport,
     ;
-
-    public final String name;
-
-    TicketKeys(String name) {
-        this.name = name;
-    }
 }

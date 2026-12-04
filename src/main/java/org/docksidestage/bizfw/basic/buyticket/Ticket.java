@@ -33,13 +33,17 @@ public class Ticket {
     // $DBで持つことを想定したときに、そのへんどう扱うのが良いのかわからなかった。
     // 仮にDBでticketNameをvarcharでもったとしても、プログラム上の引き渡し識別子の型はStringでなくても良い。
     // そのStringのticketNameの代わりになるような識別子の型があると良いかな？
-    private final String ticketName;
+    private final TicketKeys ticketKey;
     private int remainingUses;
 
     // ===================================================================================
     //                                                                         Constructor
     //                                                                         ===========
-    public Ticket(String ticketName) {
+    /**
+     * チケットの種類を指定してインスタンスを作成
+     * @param ticketKey このインスタンスが対応するチケットの種類
+     */
+    public Ticket(TicketKeys ticketKey) {
         // this.displayPrice = displayPrice;
         // done ishiyama あんまり現場でやらない書き方なので、やらない方が無難かも!? by jflute (2026/10/26)
         // 文法的には正しいけど、残念ながらほぼ見かけないというところがあって...
@@ -50,13 +54,18 @@ public class Ticket {
         // done ishiyama 英語の文法的な正しさは置いておいて、nightOnly/onlyNightの業務用語は統一した方が良い by jflute (2026/10/26)
         // (英語の表現的に自然だからってことで変えるのはOKだけど、特になければ合わせた方が良い)
         // this.isOnlyNight = isNightOnly;
-        this.ticketName = ticketName;
+        this.ticketKey = ticketKey;
         this.remainingUses = getTicketType().getInitialUses();
     }
 
     // ===================================================================================
     //                                                                             In Park
     //                                                                             =======
+    /**
+     * パークへの入場処理
+     * @throws IllegalStateException チケットの残使用回数が足りない場合
+     * @throws RuntimeException チケットが対応する時間ではない場合
+     */
     public void doInPark() {
         if (isUnavailable()) {
             throw new IllegalStateException("This ticket has no remaining uses : displayedPrice=" + getDisplayPrice());
@@ -69,6 +78,10 @@ public class Ticket {
     // #1on1: $alreadyIn → invalid → (nightOnlyで変) → available (逆になった) (2026/10/26)
     // 実装は合ってたので、名前が逆転しちゃっていただけ。
     // done ishiyama 意味を正しましょう by jflute (2026/10/26)
+    /**
+     * チケットの残使用回数が残っているかを確認
+     * @return チケットの残使用回数が残っている場合は True, そうでない場合は False
+     */
     public boolean isUnavailable() {
         return remainingUses <= 0;
     }
@@ -96,26 +109,46 @@ public class Ticket {
     // #1on1: 戻ってきた。今の実装(String識別子)だったら隠蔽したい。 (2026/11/20)
     // 一方で、enum識別子で扱っているなら、無理に隠蔽することはない。
     // (isメソッドの存在意義が薄くなる)
+    /**
+     * チケットが TowDayPassport かどうか
+     * @return チケットが TowDayPassport であれば True, そうでなければ Fasle
+     */
     public boolean isTwoDayPassport() {
-        return ticketName.equals(TicketKeys.TwoDayPassport.name);
+        return ticketKey.equals(TicketKeys.TwoDayPassport);
     }
 
     // ===================================================================================
     //                                                                            Accessor
     //                                                                            ========
+    /**
+     * チケットの購入金額を取得
+     * @return チケットの購入金額
+     */
     public int getDisplayPrice() {
         return getTicketType().getPrice();
     }
 
+    /**
+     * チケットを購入時の使用可能回数を取得
+     * @return チケットを購入時の使用可能回数
+     */
     public int getInitialUses() {
         return getTicketType().getInitialUses();
     }
 
+    /**
+     * チケットが夜間のみ対応かを取得
+     * @return チケットが夜間のみ対応であれば True, そうでなければ False
+     */
     public boolean isNightOnly() {
         return getTicketType().isNightOnly();
     }
 
+    /**
+     * チケットの種類を取得
+     * @return チケットの種類
+     */
     private TicketTypeMasterRepository.TicketType getTicketType() {
-        return TicketTypeMasterRepository.getInstance().getTicketTypeOf(ticketName);
+        return TicketTypeMasterRepository.getInstance().getTicketTypeOf(ticketKey);
     }
 }
