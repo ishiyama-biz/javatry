@@ -28,6 +28,7 @@ public class Dog extends Animal implements FastRunner {
     // ===================================================================================
     //                                                                          Definition
     //                                                                          ==========
+    // TODO ishiyama コピペ Cat になってる by jflute (2026/12/18)
     private static final Logger logger = LoggerFactory.getLogger(Cat.class);
 
     // ===================================================================================

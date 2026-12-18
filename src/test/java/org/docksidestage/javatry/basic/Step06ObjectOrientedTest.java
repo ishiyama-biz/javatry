@@ -64,6 +64,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
             throw new IllegalStateException("Short money: handedMoney=" + handedMoney);
         }
         --quantity;
+        // TODO ishiyama あとここ by jflute (2026/12/18)
         salesProceeds = handedMoney;
 
         //
@@ -77,6 +78,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         // ...
         // ...
 
+        // TODO ishiyama あとここから一つ残ってる (メソッドの中には入らず) by jflute (2026/12/18)
         //
         // [do in park now!!!]
         //
@@ -86,6 +88,7 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         }
         alreadyIn = true;
 
+        // TODO jflute 次回1on1にて、引数間違いの深堀り (2026/12/18)
         //
         // [final process]
         //
@@ -116,8 +119,6 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
      * (このコードを読んで(分析して)、一つ前のテストメソッドと比べて、「オブジェクトとは何か？」を考えてみましょう)
      */
     public void test_objectOriented_aboutObject_usingObject() {
-        // ishiyama 私はオブジェクトとは、値とロジックを同じ抽象度で一つにまとめ、人間の認知・管理負荷を下げるものだと思っています
-
         //
         // [ticket booth info]
         //
@@ -190,12 +191,22 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
     // write your memo here:
     // _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
     // what is object?
-    //
+    // ishiyama 私はオブジェクトとは、値とロジックを同じ抽象度で一つにまとめ、人間の認知・管理負荷を下げるものだと思っています
     // _/_/_/_/_/_/_/_/_/_/
+    // #1on1: "同じ抽象度で一つにまとめ" が重要 (2026/12/18)
+    // 何をオブジェクトの単位にするのか？粒度にするのか？ここが第一歩目。
+    // そこが間違うと、どんだけ応用(継承など)で頑張っても、変な構造にしかならない。
+    // データのつながり、業務的なまとまり、これを正しく抽出してクラスにしていく。
 
     // ===================================================================================
     //                                                              Polymorphism Beginning
     //                                                              ======================
+    // #1on1: オブジェクト指向的なコードを読むトレーニングで、読めるように少しはなってくる (2026/12/18)
+    // その経験がなくていきなり読んでわからないって終わっている人が多い印象。
+    // 現場の業務クラス同士で継承とかそういうのあまりないというのもある。
+    // フレームワークのスーパークラスを読む人も少ない。
+    // $昔、OSS貢献でFlatterのコードを読んでた時期があった
+    // 素晴らしい！良い経験。
     /**
      * What string is sea and land variable at the method end? <br>
      * (メソッド終了時の変数 sea, land の中身は？)
@@ -287,8 +298,11 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         // Dog や Cat など微妙に中身が違うものも共通のロジックや枠組みなどの上で扱うことができる
         // いわゆるポリモーフィズムと呼ばれるものと理解している（久しぶりにこの単語使った）
         // _/_/_/_/_/_/_/_/_/_/
+        // #1on1: ポリモーフィズムも日常でよく使っているはず (2026/12/18)
+        // プログラミングでもつかいたい、ただそれだけ。
     }
 
+    // TODO jflute 次回インターフェース (2026/12/18)
     // ===================================================================================
     //                                                              Polymorphism Interface
     //                                                              ======================

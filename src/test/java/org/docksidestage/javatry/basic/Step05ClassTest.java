@@ -280,6 +280,16 @@ public class Step05ClassTest extends PlainTestCase {
     // #1on1: うむ、OKです。既存のコードでデグレがないように注意。 (2026/10/26)
     public void test_class_moreFix_yourRefactoring() {
         // done
+        // #1on1: $他のやり方、他の人のやり方など、知りたい (2026/12/18)
+        // o Map使うのは同じ (TicketBoothにmapが多いけど)
+        // o TicketTypeがenum話
+        // o check, validate, assertの言葉の話 (抽象度の話)
+        
+        // $Ticketクラスを継承したやり方は？
+        // o quantityは結局管理情報
+        // o $nightOnlyの処理とか
+        // o 継承してTicketに種別に振る舞いを持たせるのはアリ
+        // o もっと複雑になってきたらそっちの方が良い (だんだんif文だらけになってきちゃうので)
     }
 
     /**
