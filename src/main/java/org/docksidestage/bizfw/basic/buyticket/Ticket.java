@@ -17,6 +17,8 @@ package org.docksidestage.bizfw.basic.buyticket;
 
 import java.time.LocalDateTime;
 
+import org.docksidestage.bizfw.basic.buyticket.repogistory.TicketTypeMasterRepository;
+
 /**
  * @author jflute
  * @author kazuki.ishiyama
@@ -61,7 +63,7 @@ public class Ticket {
     // ===================================================================================
     //                                                                             In Park
     //                                                                             =======
-    // TODO ishiyama throwする例外の抽象度がバラバラ by jflute (2026/12/04)
+    // done ishiyama throwする例外の抽象度がバラバラ by jflute (2026/12/04)
     // 個別の例外を作るかどうか？
     // o 個別catchする可能性があるかどうか？
     // o catch可能性がないにしても、重要な例外だから主張しておきたいか？
@@ -76,7 +78,7 @@ public class Ticket {
     /**
      * パークへの入場処理
      * @throws IllegalStateException チケットの残使用回数が足りない場合
-     * @throws RuntimeException チケットが対応する時間ではない場合
+     * @throws IllegalStateException  チケットが対応する時間ではない場合
      */
     public void doInPark() {
         if (isUnavailable()) {
@@ -104,7 +106,7 @@ public class Ticket {
         }
         LocalDateTime nowDate = LocalDateTime.now();
         if (nowDate.getHour() < 17) {
-            throw new RuntimeException("The night-only ticket is used before 17:00");
+            throw new IllegalStateException("The night-only ticket is used before 17:00");
         }
     }
 
@@ -132,13 +134,12 @@ public class Ticket {
     // ===================================================================================
     //                                                                            Accessor
     //                                                                            ========
-    // TODO ishiyama getterのjavadocジレンマ、概要なくてもOKです by jflute (2026/12/04)
+    // done ishiyama getterのjavadocジレンマ、概要なくてもOKです by jflute (2026/12/04)
     // jfluteだったら、概要が不要なので、@returnのみのjavadocにしちゃう。
     // 戻り値の対象さえ説明すれば十分なメソッドということで。(getter/setterだけ特殊)
     // javadocの概要は常に埋めないといけないわけじゃない。
     // jflute的には、@param, @returnの方が優先度が高い。
     /**
-     * チケットの購入金額を取得
      * @return チケットの購入金額
      */
     public int getDisplayPrice() {
@@ -146,7 +147,6 @@ public class Ticket {
     }
 
     /**
-     * チケットを購入時の使用可能回数を取得
      * @return チケットを購入時の使用可能回数
      */
     public int getInitialUses() {
@@ -154,7 +154,6 @@ public class Ticket {
     }
 
     /**
-     * チケットが夜間のみ対応かを取得
      * @return チケットが夜間のみ対応であれば True, そうでなければ False
      */
     public boolean isNightOnly() {
@@ -162,7 +161,6 @@ public class Ticket {
     }
 
     /**
-     * チケットの種類を取得
      * @return チケットの種類
      */
     private TicketTypeMasterRepository.TicketType getTicketType() {

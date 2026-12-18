@@ -17,6 +17,10 @@ package org.docksidestage.bizfw.basic.buyticket;
 
 // done ishiyama せっかくなので自分名前を刻みましょう、authorの追加をお願いします by jflute (2026/10/02)
 // #1on1: 現実の世界と仕様を比較すると、TicketBoothの立体感を見えて良い (2026/10/26)
+
+import org.docksidestage.bizfw.basic.buyticket.repogistory.TicketQuantityRepository;
+import org.docksidestage.bizfw.basic.buyticket.repogistory.TicketTypeMasterRepository;
+
 /**
  * @author jflute
  * @author kazuki.ishiyama

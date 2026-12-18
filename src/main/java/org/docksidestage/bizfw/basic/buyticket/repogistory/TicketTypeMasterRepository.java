@@ -1,7 +1,9 @@
-package org.docksidestage.bizfw.basic.buyticket;
+package org.docksidestage.bizfw.basic.buyticket.repogistory;
 
 import java.util.*;
 import java.util.function.BiConsumer;
+
+import org.docksidestage.bizfw.basic.buyticket.TicketKeys;
 
 // #1on1: 伝統的なシングルトンパターン！ (2026/11/20)
 // javatryではフレームワークないので、これしかない！
@@ -51,12 +53,17 @@ public class TicketTypeMasterRepository {
     //
     // jfluteは、フレームワークの中ではある程度狙って使うことはまあまあある。
     //
-    // TODO ishiyama インナークラスでもいいので、JavaDocをお願い by jflute (2026/12/04)
+    // done ishiyama インナークラスでもいいので、JavaDocをお願い by jflute (2026/12/04)
+
+    /**
+     * チケットの種類を保持するオブジェクトのモデル
+     */
     public static class TicketType {
         private final int maxQuantity;
         private final int price;
         private final boolean isNightOnly;
         private final int initialUses;
+
         TicketType(int quantity, int price, boolean isNightOnly, int initialUses) {
             this.maxQuantity = quantity;
             this.price = price;

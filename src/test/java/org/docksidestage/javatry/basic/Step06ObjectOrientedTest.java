@@ -18,11 +18,7 @@ package org.docksidestage.javatry.basic;
 import org.docksidestage.bizfw.basic.buyticket.Ticket;
 import org.docksidestage.bizfw.basic.buyticket.TicketBooth;
 import org.docksidestage.bizfw.basic.buyticket.TicketKeys;
-import org.docksidestage.bizfw.basic.objanimal.Animal;
-import org.docksidestage.bizfw.basic.objanimal.BarkedSound;
-import org.docksidestage.bizfw.basic.objanimal.Cat;
-import org.docksidestage.bizfw.basic.objanimal.Dog;
-import org.docksidestage.bizfw.basic.objanimal.Zombie;
+import org.docksidestage.bizfw.basic.objanimal.*;
 import org.docksidestage.bizfw.basic.objanimal.loud.AlarmClock;
 import org.docksidestage.bizfw.basic.objanimal.loud.Loudable;
 import org.docksidestage.bizfw.basic.objanimal.runner.FastRunner;
@@ -120,6 +116,8 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
      * (このコードを読んで(分析して)、一つ前のテストメソッドと比べて、「オブジェクトとは何か？」を考えてみましょう)
      */
     public void test_objectOriented_aboutObject_usingObject() {
+        // ishiyama 私はオブジェクトとは、値とロジックを同じ抽象度で一つにまとめ、人間の認知・管理負荷を下げるものだと思っています
+
         //
         // [ticket booth info]
         //
@@ -206,9 +204,9 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         Dog dog = new Dog();
         BarkedSound sound = dog.bark();
         String sea = sound.getBarkWord();
-        log(sea); // your answer? => 
+        log(sea); // your answer? => wan (o)
         int land = dog.getHitPoint();
-        log(land); // your answer? => 
+        log(land); // your answer? => 7 (o)
     }
 
     /** Same as the previous method question. (前のメソッドの質問と同じ) */
@@ -216,9 +214,9 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         Animal animal = new Dog();
         BarkedSound sound = animal.bark();
         String sea = sound.getBarkWord();
-        log(sea); // your answer? => 
+        log(sea); // your answer? => wan (o)
         int land = animal.getHitPoint();
-        log(land); // your answer? => 
+        log(land); // your answer? => 7 (o)
     }
 
     /** Same as the previous method question. (前のメソッドの質問と同じ) */
@@ -226,9 +224,9 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         Animal animal = createAnyAnimal();
         BarkedSound sound = animal.bark();
         String sea = sound.getBarkWord();
-        log(sea); // your answer? => 
+        log(sea); // your answer? => wan (o)
         int land = animal.getHitPoint();
-        log(land); // your answer? => 
+        log(land); // your answer? => 7 (o)
     }
 
     private Animal createAnyAnimal() {
@@ -244,9 +242,9 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
     private void doAnimalSeaLand_for_4th(Animal animal) {
         BarkedSound sound = animal.bark();
         String sea = sound.getBarkWord();
-        log(sea); // your answer? => 
+        log(sea); // your answer? => wan (o)
         int land = animal.getHitPoint();
-        log(land); // your answer? => 
+        log(land); // your answer? => 7 (o)
     }
 
     /** Same as the previous method question. (前のメソッドの質問と同じ) */
@@ -254,9 +252,12 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         Animal animal = new Cat();
         BarkedSound sound = animal.bark();
         String sea = sound.getBarkWord();
-        log(sea); // your answer? => 
+        log(sea); // your answer? => nya- (o)
         int land = animal.getHitPoint();
-        log(land); // your answer? => 
+        log(land); // your answer? => 7 => 5
+
+        // downHitPoint を見てなかった
+        // 猫は疲れやすいらしい
     }
 
     /** Same as the previous method question. (前のメソッドの質問と同じ) */
@@ -264,9 +265,13 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         Animal animal = new Zombie();
         BarkedSound sound = animal.bark();
         String sea = sound.getBarkWord();
-        log(sea); // your answer? => 
+        log(sea); // your answer? => uooo (o)
         int land = animal.getHitPoint();
-        log(land); // your answer? => 
+        log(land); // your answer? => 10 (x) => -1
+
+        // getInitialHitPoint を見てなかった
+        // 完全に作問通り引っかかってる
+        // ゾンビは体力がないまま不動らしい
     }
 
     /**
@@ -277,7 +282,10 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         // write your memo here:
         // _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
         // what is happy?
-        //
+        // 共通の Animal 型の API 上で Dog や Cat など、異なるロジックや状態を含むものを扱うことができるため。
+        // 変数、メソッドやリストなどで Animal 側を受け入れるようにしていれば、
+        // Dog や Cat など微妙に中身が違うものも共通のロジックや枠組みなどの上で扱うことができる
+        // いわゆるポリモーフィズムと呼ばれるものと理解している（久しぶりにこの単語使った）
         // _/_/_/_/_/_/_/_/_/_/
     }
 
@@ -288,18 +296,18 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
     public void test_objectOriented_polymorphism_interface_dispatch() {
         Loudable loudable = new Zombie();
         String sea = loudable.soundLoudly();
-        log(sea); // your answer? => 
+        log(sea); // your answer? => uooo
         String land = ((Zombie) loudable).bark().getBarkWord();
-        log(land); // your answer? => 
+        log(land); // your answer? => uooo
     }
 
     /** Same as the previous method question. (前のメソッドの質問と同じ) */
     public void test_objectOriented_polymorphism_interface_hierarchy() {
         Loudable loudable = new AlarmClock();
         String sea = loudable.soundLoudly();
-        log(sea); // your answer? => 
+        log(sea); // your answer? => jiri jiri jiri--- (o)
         boolean land = loudable instanceof Animal;
-        log(land); // your answer? => 
+        log(land); // your answer? => false (o)
     }
 
     /** Same as the previous method question. (前のメソッドの質問と同じ) */
@@ -307,9 +315,9 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         Animal seaAnimal = new Cat();
         Animal landAnimal = new Zombie();
         boolean sea = seaAnimal instanceof FastRunner;
-        log(sea); // your answer? => 
+        log(sea); // your answer? => true (o)
         boolean land = landAnimal instanceof FastRunner;
-        log(land); // your answer? => 
+        log(land); // your answer? => false (o)
     }
 
     /**
@@ -318,6 +326,10 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
      */
     public void test_objectOriented_polymorphism_interface_runnerImpl() {
         // your confirmation code here
+        Dog dog = new Dog();
+        boolean isFastRunner = dog instanceof FastRunner;
+        log(isFastRunner);
+        dog.run();
     }
 
     // TODO jflute 1on1にて、C++のオブジェクト指向との比較話 (2026/09/11)
@@ -329,7 +341,11 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
         // write your memo here:
         // _/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/_/
         // what is difference?
-        //
+        // インターフェースは単にメソッドの呼び出し方を共通化するためのもの
+        // それに対し、抽象クラスは、それを継承クラスの雛形となる処理やメンバ変数を含むもの
+        // また、外部へ公開するものとそうでないものとを制御することができる
+        // 複数の継承を許可すると衝突が起こり得るため、 Java では複数の継承を禁止し、
+        // 単にメソッド呼び出しの共通化をしたいだけの場合はインターフェースを使うことになっている理解している
         // _/_/_/_/_/_/_/_/_/_/
     }
 
@@ -342,6 +358,9 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
      */
     public void test_objectOriented_polymorphism_makeConcrete() {
         // your confirmation code here
+        Animal animal = new Frog();
+        log(animal.bark().getBarkWord());
+        log(animal.getHitPoint());
     }
 
     /**
@@ -350,6 +369,8 @@ public class Step06ObjectOrientedTest extends PlainTestCase {
      */
     public void test_objectOriented_polymorphism_makeInterface() {
         // your confirmation code here
+        Leaper leaper = new Frog();
+        log(leaper.leap());
     }
 
     // ===================================================================================

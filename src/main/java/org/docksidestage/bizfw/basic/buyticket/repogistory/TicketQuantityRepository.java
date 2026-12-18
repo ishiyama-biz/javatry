@@ -1,11 +1,11 @@
-package org.docksidestage.bizfw.basic.buyticket;
+package org.docksidestage.bizfw.basic.buyticket.repogistory;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
 
-// TODO ishiyama そろそろpackage分けした方がいいかも by jflute (2026/12/04)
+import org.docksidestage.bizfw.basic.buyticket.TicketKeys;
+
+// done ishiyama そろそろpackage分けした方がいいかも by jflute (2026/12/04)
 // buyticket
 //  |-repository
 //  |
